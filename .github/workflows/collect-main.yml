@@ -67,7 +67,7 @@ jobs:
           helm plugin --verify=false install https://github.com/nikhilsbhat/helm-images 2>/dev/null|tail -n 1
           echo -e "\nImages listed in chart"
           helm images get $HELM_REPO/$HELM_NAME 2>/dev/null|uniq
-          echo -e "\n\nHelmchart Hash "
+          echo -en "\n\nHelmchart Hash: "
           sha256sum -b * \
           | tee ${{ vars.COLLECTOR }}-${{ needs.Date.outputs.Date }}.helm.sha
           echo -e "\n\nList files:\n$(pwd;ls -1SSh)"
