@@ -62,13 +62,13 @@ jobs:
           helm repo add $HELM_REPO $HELM_URL
           helm pull $HELM_REPO/$HELM_NAME
           echo -e "\nInstall helm images plugin"
-          helm plugin install https://github.com/nikhilsbhat/helm-images > /dev/null 2>&1
+          helm plugin --verify=false install https://github.com/nikhilsbhat/helm-images 2>/dev/null|tail -n 1
           echo -e "\nImages listed in chart"
-          helm images get $HELM_REPO/$HELM_NAME
-          echo -e "\n\nHelmchart Hash "
+          helm images get $HELM_REPO/$HELM_NAME 2>/dev/null|uniq
+          echo -en "\nHelmchart Hash: "
           sha256sum -b * \
           | tee ${{ vars.COLLECTOR }}-${{ needs.Date.outputs.Date }}.helm.sha
-          echo -e "\n\nList files:\n$(pwd;ls -1SSh)"
+          echo -e "\nList files:\n$(pwd;ls -1SSh)"
 
       - name: Directory Contents
         run: |
@@ -474,20 +474,20 @@ jobs:
           helm repo add $HELM_REPO $HELM_URL
           helm pull $HELM_REPO/$HELM_NAME
           echo -e "\nInstall helm images plugin"
-          helm plugin install https://github.com/nikhilsbhat/helm-images > /dev/null 2>&1
+          helm plugin --verify=false install https://github.com/nikhilsbhat/helm-images 2>/dev/null|tail -n 1
           echo -e "\nImages listed in chart"
-          helm images get $HELM_REPO/$HELM_NAME
-          echo -e "\n\nHelmchart Hash "
+          helm images get $HELM_REPO/$HELM_NAME 2>/dev/null|uniq
+          echo -en "\nHelmchart Hash: "
           sha256sum -b * \
           | tee ${{ vars.COLLECTOR }}-${{ needs.Date.outputs.Date }}.helm.sha
-          echo -e "\n\nList files:\n$(pwd;ls -1SSh)"
+          echo -e "\nList files:\n$(pwd;ls -1SSh)"
 
       - name: Download binaries
         run: |
           mkdir -p ${{ vars.COLLECTOR }}/binaries
           cd ${{ vars.COLLECTOR }}/binaries
           # Add commands to download necessary binaries here
-          for VERSION in 3.94.0-12; do
+          for VERSION in 3.99.0-15; do
             curl -LO https://download.sonatype.com/nexus/3/nexus-$VERSION-linux-x86_64.tar.gz
             sha256sum -b nexus-$VERSION-linux-x86_64.tar.gz | tee ${{ vars.COLLECTOR }}-${{ needs.Date.outputs.Date }}.binaries.sha
           done

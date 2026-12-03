@@ -1,6 +1,6 @@
 registry1.dso.mil:
   images-by-tag-regex:
-    ironbank/sonatype/nexus/nexus: (^3.94.0-12$)
+    ironbank/sonatype/nexus/nexus: (^3.99.0-15$)
 docker.io:
   images-by-tag-regex:
-    sonatype/nexus3: ^3.94.0-.*
+    sonatype/nexus3: ^3.99.0-.*
