@@ -1,4 +1,4 @@
-jname: Nexus IB Collector (Branch)
+name: Nexus IB Collector (Branch)
 run-name: ${{ github.actor }} is Collecting 🚀
 on:
   push:
